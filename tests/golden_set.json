@@ -1,0 +1,86 @@
+{
+  "1": {
+    "category": "meal",
+    "amount_eur": "22.00",
+    "decision": "REJECTED",
+    "case": "alcohol on client lunch receipt"
+  },
+  "2": {
+    "category": "software",
+    "amount_eur": "480.00",
+    "decision": "MANUAL_REVIEW",
+    "case": "software over 200 EUR"
+  },
+  "5": {
+    "category": "services",
+    "amount_eur": "150.00",
+    "decision": "APPROVED",
+    "case": "hotel conference room rental classified as services"
+  },
+  "8": {
+    "category": "meal",
+    "amount_eur": "18.00",
+    "decision": "MANUAL_REVIEW",
+    "case": "duplicate receipt SHA-256 across different filenames"
+  },
+  "9": {
+    "category": "meal",
+    "amount_eur": "95.00",
+    "decision": "REJECTED",
+    "case": "client meal over 80 EUR cap"
+  },
+  "10": {
+    "category": "other",
+    "amount_eur": "90.00",
+    "decision": "REJECTED",
+    "case": "personal gaming items claimed as work headset"
+  },
+  "11": {
+    "category": "services",
+    "amount_eur": "60.00",
+    "decision": "REJECTED",
+    "case": "missing business purpose"
+  },
+  "12": {
+    "category": "equipment",
+    "amount_eur": "200.00",
+    "decision": "APPROVED",
+    "case": "exact 200.00 EUR boundary"
+  },
+  "13": {
+    "category": "transport",
+    "amount_eur": "10.00",
+    "decision": "REJECTED",
+    "case": "claim 30 EUR vs ticket 10 EUR mismatch"
+  },
+  "15": {
+    "category": "equipment",
+    "amount_eur": "-20.00",
+    "decision": "MANUAL_REVIEW",
+    "case": "negative credit note"
+  },
+  "17": {
+    "category": "accommodation",
+    "amount_eur": "140.00",
+    "decision": "APPROVED",
+    "case": "multi-line hotel folio 110 room + 20 meal + 10 parking"
+  },
+  "22": {
+    "category": "accommodation",
+    "amount_eur": "300.00",
+    "decision": "REJECTED",
+    "case": "2-night hotel at 150 EUR/night over 120 cap"
+  },
+  "30": {
+    "category": "equipment",
+    "amount_eur": "530.00",
+    "decision": "MANUAL_REVIEW",
+    "case": "multi-category bundle dominant category equipment over 200 EUR"
+  },
+  "33": {
+    "category": "transport",
+    "amount_eur": "12.00",
+    "decision": "MANUAL_REVIEW",
+    "case": "Saturday 03:10 nightlife taxi claimed as business meeting"
+  }
+}

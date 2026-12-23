@@ -1,6 +1,7 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+addopts = ["-m", "not live_eval"]
 markers = [
     "live_eval: live evaluation tests against the Gemini API",
 ]
