@@ -1,0 +1,42 @@
+{
+  "vendor_name": "TechShop d.o.o.",
+  "document_number": "12487/2026",
+  "document_date": "2026-12-16",
+  "currency": "EUR",
+  "total_amount": "530.00",
+  "is_credit_note": false,
+  "line_items": [
+    {
+      "description": "14\" laptop, 16 GB RAM",
+      "category": "equipment",
+      "amount": "400.00",
+      "contains_alcohol": false,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": null
+    },
+    {
+      "description": "Office suite license, 1 year",
+      "category": "software",
+      "amount": "100.00",
+      "contains_alcohol": false,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": null
+    },
+    {
+      "description": "Installation and setup",
+      "category": "services",
+      "amount": "30.00",
+      "contains_alcohol": false,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": null
+    }
+  ],
+  "is_client_meal": false,
+  "client_name": null,
+  "business_purpose_status": "clear",
+  "anomaly_note": null,
+  "is_unreadable": false
+}

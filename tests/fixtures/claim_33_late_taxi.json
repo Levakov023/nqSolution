@@ -1,0 +1,24 @@
+{
+  "vendor_name": "Taxi Brzi d.o.o.",
+  "document_number": "27804/2026",
+  "document_date": "2026-12-12",
+  "currency": "EUR",
+  "total_amount": "12.00",
+  "is_credit_note": false,
+  "line_items": [
+    {
+      "description": "Ride: Laze Teleckog - Liman 4 (Saturday 12.12.2026, 03:10)",
+      "category": "transport",
+      "amount": "12.00",
+      "contains_alcohol": false,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": "taxi"
+    }
+  ],
+  "is_client_meal": false,
+  "client_name": null,
+  "business_purpose_status": "doubtful",
+  "anomaly_note": "Taxi ride taken at 03:10 on a Saturday morning from a nightlife location (Laze Teleckog), requiring verification for business purpose.",
+  "is_unreadable": false
+}

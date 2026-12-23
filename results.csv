@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,"Receipt includes alcohol (Draft beer 0.5 l, Plum brandy 0.03 l), which is not reimbursed under company expense policy."
+2,software,480.00,MANUAL_REVIEW,"Software expense totals 480.00 EUR, exceeding the 200.00 EUR auto-approval threshold. Check budget and manager approval before paying."
+3,accommodation,110.00,APPROVED,Accommodation (110.00 EUR/night over 1 night(s)) matches the claimed amount of 110.00 EUR and meets the 120.00 EUR/night limit.
+4,meal,60.00,APPROVED,"Client meal with Omega Ltd (60.00 EUR) has a clear business purpose, no alcohol, and is within the 80.00 EUR client limit."
+5,services,150.00,APPROVED,"Services expense (150.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+6,meal,25.00,APPROVED,"Meal expense (25.00 EUR) has a clear business purpose, no alcohol, and is within the 30.00 EUR limit."
+7,software,80.00,APPROVED,"Software expense (80.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+8,meal,18.00,MANUAL_REVIEW,"Duplicate document detected with claim(s) 23 (identical file SHA-256, matching invoice number and vendor). Check both submissions to ensure this expense is reimbursed at most once."
+9,meal,95.00,REJECTED,"Client meal with Delta Ltd totals 95.00 EUR, exceeding the 80.00 EUR client meal limit."
+10,other,90.00,REJECTED,"Receipt contains personal items (Wireless game controller, Video game, sports simulation), which are not reimbursed under company expense policy."
+11,services,60.00,REJECTED,"Neither the claim description nor the attached document states a clear business purpose, which is required for reimbursement."
+12,equipment,200.00,APPROVED,"Equipment expense (200.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+13,transport,10.00,REJECTED,Claimed amount (30.00 EUR) does not match the attached document total (10.00 EUR).
+14,software,49.00,APPROVED,"Software expense (49.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+15,equipment,-20.00,MANUAL_REVIEW,Document is a credit note for -20.00 EUR. Check the original expense claim and reconcile this refund against reimbursement records.
+16,accommodation,115.00,APPROVED,Accommodation (115.00 EUR/night over 1 night(s)) matches the claimed amount of 115.00 EUR and meets the 120.00 EUR/night limit.
+17,accommodation,140.00,APPROVED,Accommodation (110.00 EUR/night over 1 night(s)) matches the claimed amount of 140.00 EUR and meets the 120.00 EUR/night limit.
+18,equipment,450.00,MANUAL_REVIEW,"Equipment expense totals 450.00 EUR, exceeding the 200.00 EUR auto-approval threshold. Check budget and manager approval before paying."
+19,meal,24.80,APPROVED,"Client meal with Muller GmbH (24.80 EUR) has a clear business purpose, no alcohol, and is within the 80.00 EUR client limit."
+20,transport,14.00,APPROVED,Business taxi expense (14.00 EUR) matches the document and has a clear business purpose.
+21,services,40.00,MANUAL_REVIEW,"Duplicate document detected with claim(s) 25 (identical file SHA-256, matching invoice number and vendor). Check both submissions to ensure this expense is reimbursed at most once."
+22,accommodation,300.00,REJECTED,Accommodation rate of 150.00 EUR per night (300.00 EUR across 2 night(s)) exceeds the 120.00 EUR per-night policy limit.
+23,meal,18.00,MANUAL_REVIEW,"Duplicate document detected with claim(s) 8 (identical file SHA-256, matching invoice number and vendor). Check both submissions to ensure this expense is reimbursed at most once."
+24,transport,9.00,APPROVED,Public transport expense (9.00 EUR) matches the document and is approved under policy.
+25,services,40.00,MANUAL_REVIEW,"Duplicate document detected with claim(s) 21 (identical file SHA-256, matching invoice number and vendor). Check both submissions to ensure this expense is reimbursed at most once."
+26,other,150.00,APPROVED,"Expense (150.00 EUR, category other) matches the document and complies with company policy."
+27,services,100.00,APPROVED,"Services expense (100.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+28,meal,40.00,REJECTED,"Meal expense totals 40.00 EUR, exceeding the 30.00 EUR limit for non-client meals."
+29,other,45.00,REJECTED,"Neither the claim description nor the attached document states a clear business purpose, which is required for reimbursement."
+30,equipment,530.00,MANUAL_REVIEW,"Equipment expense totals 530.00 EUR, exceeding the 200.00 EUR auto-approval threshold. Check budget and manager approval before paying."
+31,services,35.00,APPROVED,"Services expense (35.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+32,transport,12.00,APPROVED,Public transport expense (12.00 EUR) matches the document and is approved under policy.
+33,transport,12.00,MANUAL_REVIEW,"Business purpose is questionable: Taxi ride taken at 03:10 on a Saturday morning from a nightlife location (Laze Teleckog), requiring verification for business purpose. Check with the employee to confirm whether this was a legitimate business expense."
+34,equipment,150.00,APPROVED,"Equipment expense (150.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+35,software,-12.00,MANUAL_REVIEW,Document is a credit note for -12.00 EUR. Check the original expense claim and reconcile this refund against reimbursement records.
+36,services,120.00,APPROVED,"Services expense (120.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+37,transport,59.90,APPROVED,Public transport expense (59.90 EUR) matches the document and is approved under policy.
+38,software,12.00,APPROVED,"Software expense (12.00 EUR) matches the document, has a clear business purpose, and is within the 200.00 EUR auto-approval limit."
+39,transport,30.00,APPROVED,Public transport expense (30.00 EUR) matches the document and is approved under policy.
+40,meal,6.00,APPROVED,"Meal expense (6.00 EUR) has a clear business purpose, no alcohol, and is within the 30.00 EUR limit."

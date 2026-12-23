@@ -1,0 +1,33 @@
+{
+  "vendor_name": "Hmelj Pub",
+  "document_number": "25831/2026",
+  "document_date": "2026-12-04",
+  "currency": "EUR",
+  "total_amount": "22.00",
+  "is_credit_note": false,
+  "line_items": [
+    {
+      "description": "Draft beer 0.5 l",
+      "category": "meal",
+      "amount": "12.00",
+      "contains_alcohol": true,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": null
+    },
+    {
+      "description": "Plum brandy 0.03 l",
+      "category": "meal",
+      "amount": "10.00",
+      "contains_alcohol": true,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": null
+    }
+  ],
+  "is_client_meal": true,
+  "client_name": "Beta Ltd",
+  "business_purpose_status": "clear",
+  "anomaly_note": "Receipt contains alcoholic beverages (Draft beer, Plum brandy).",
+  "is_unreadable": false
+}

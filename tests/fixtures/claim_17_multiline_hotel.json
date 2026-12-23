@@ -1,0 +1,42 @@
+{
+  "vendor_name": "Hotel Centar Lux",
+  "document_number": "74145/2026",
+  "document_date": "2026-12-04",
+  "currency": "EUR",
+  "total_amount": "140.00",
+  "is_credit_note": false,
+  "line_items": [
+    {
+      "description": "Single room, 1 night (03.12-04.12)",
+      "category": "accommodation",
+      "amount": "110.00",
+      "contains_alcohol": false,
+      "is_personal": false,
+      "accommodation_nights": 1,
+      "transport_kind": null
+    },
+    {
+      "description": "Dinner, hotel restaurant",
+      "category": "meal",
+      "amount": "20.00",
+      "contains_alcohol": false,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": null
+    },
+    {
+      "description": "Parking",
+      "category": "transport",
+      "amount": "10.00",
+      "contains_alcohol": false,
+      "is_personal": false,
+      "accommodation_nights": null,
+      "transport_kind": "parking_or_other"
+    }
+  ],
+  "is_client_meal": false,
+  "client_name": null,
+  "business_purpose_status": "clear",
+  "anomaly_note": null,
+  "is_unreadable": false
+}
