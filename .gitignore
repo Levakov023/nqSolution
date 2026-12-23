@@ -7,4 +7,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+.hypothesis/
+*.jsonl
 nQode Practical Assignment.pdf

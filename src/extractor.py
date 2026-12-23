@@ -14,6 +14,7 @@ from typing import Any, Protocol
 
 import httpx
 
+from src.io_utils import atomic_write_text
 from src.schemas import (
     BusinessPurposeStatus,
     Category,
@@ -128,7 +129,11 @@ Field rules:
 
 
 class ExtractorError(RuntimeError):
-    """Non-recoverable extraction or API configuration error."""
+    """Per-document extraction failure."""
+
+
+class FatalConfigError(ExtractorError):
+    """Non-recoverable authentication, permission, or configuration error."""
 
 
 class ReceiptExtractor(Protocol):
@@ -173,7 +178,7 @@ class GeminiExtractor:
         client: httpx.Client | None = None,
     ) -> None:
         if not api_key or not api_key.strip():
-            raise ExtractorError("GEMINI_API_KEY is missing or empty.")
+            raise FatalConfigError("GEMINI_API_KEY is missing or empty.")
         self._api_key = api_key.strip()
         self._model = model.strip()
         self._base_url = base_url.rstrip("/")
@@ -284,6 +289,12 @@ class GeminiExtractor:
                 self._sleep(delay)
                 continue
 
+            if response.status_code in {401, 403}:
+                raise FatalConfigError(
+                    f"Gemini API authentication/permission failed with HTTP {response.status_code}: "
+                    f"{response.text[:300]}"
+                )
+
             raise ExtractorError(
                 f"Gemini API rejected claim {claim.id} with HTTP {response.status_code}: "
                 f"{response.text[:300]}"
@@ -319,6 +330,10 @@ class DiskCachedExtractor:
         self._inner = inner
         self._cache_dir = cache_dir
         self._cache_dir.mkdir(parents=True, exist_ok=True)
+        self._cache_hits: dict[str, bool] = {}
+
+    def was_cache_hit(self, claim_id: str) -> bool:
+        return self._cache_hits.get(claim_id, False)
 
     def _cache_path(self, claim: Claim, pdf_bytes: bytes) -> Path:
         pdf_hash = hashlib.sha256(pdf_bytes).hexdigest()
@@ -332,11 +347,23 @@ class DiskCachedExtractor:
     def extract(self, claim: Claim, pdf_bytes: bytes) -> ExtractedReceipt:
         path = self._cache_path(claim, pdf_bytes)
         if path.is_file():
-            logger.debug("Cache hit for claim %s (%s)", claim.id, path.name)
-            return ExtractedReceipt.model_validate_json(path.read_text(encoding="utf-8"))
+            try:
+                receipt = ExtractedReceipt.model_validate_json(path.read_text(encoding="utf-8"))
+                self._cache_hits[claim.id] = True
+                logger.debug("Cache hit for claim %s (%s)", claim.id, path.name)
+                return receipt
+            except Exception as exc:
+                logger.warning(
+                    "Corrupt cache entry for claim %s (%s): %s; evicting and re-extracting",
+                    claim.id,
+                    path.name,
+                    exc,
+                )
+                path.unlink(missing_ok=True)
 
+        self._cache_hits[claim.id] = False
         receipt = self._inner.extract(claim, pdf_bytes)
-        path.write_text(receipt.model_dump_json(indent=2), encoding="utf-8")
+        atomic_write_text(path, receipt.model_dump_json(indent=2))
         return receipt
 
 

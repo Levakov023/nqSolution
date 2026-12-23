@@ -14,6 +14,7 @@ from src.schemas import (
     DuplicateInfo,
     ExtractedLineItem,
     ExtractedReceipt,
+    PolicyRule,
     TransportKind,
     quantize_eur,
 )
@@ -75,6 +76,7 @@ def _check_accommodation(
                     "is missing or unclear. Check the stay dates on the invoice to confirm the "
                     "per-night rate does not exceed 120.00 EUR."
                 ),
+                rule=PolicyRule.RULE_3_ACCOMMODATION_MISSING_NIGHTS,
             )
         return None
 
@@ -91,6 +93,7 @@ def _check_accommodation(
                 f"Accommodation rate of {per_night:.2f} EUR per night ({accom_subtotal:.2f} EUR "
                 f"across {total_nights} night(s)) exceeds the 120.00 EUR per-night policy limit."
             ),
+            rule=PolicyRule.RULE_3_ACCOMMODATION_OVER_LIMIT,
         )
     return None
 
@@ -119,6 +122,7 @@ def _check_meals(
                         f"Client meal with {_sanitize_text(receipt.client_name)} totals "
                         f"{meal_subtotal:.2f} EUR, exceeding the 80.00 EUR client meal limit."
                     ),
+                    rule=PolicyRule.RULE_1_CLIENT_MEAL_OVER_LIMIT,
                 )
             return None
         if meal_subtotal > MEAL_LIMIT_EUR:
@@ -131,6 +135,7 @@ def _check_meals(
                     f"Meal totals {meal_subtotal:.2f} EUR, exceeding the 30.00 EUR standard limit "
                     "because no client name is stated to qualify for the 80.00 EUR client meal cap."
                 ),
+                rule=PolicyRule.RULE_1_CLIENT_MEAL_MISSING_NAME,
             )
         return None
 
@@ -144,6 +149,7 @@ def _check_meals(
                 f"Meal expense totals {meal_subtotal:.2f} EUR, exceeding the 30.00 EUR limit for "
                 "non-client meals."
             ),
+            rule=PolicyRule.RULE_1_MEAL_OVER_LIMIT,
         )
     return None
 
@@ -225,6 +231,7 @@ def evaluate_claim(
                 f"Document could not be extracted reliably{note}. "
                 "Check the attached PDF manually to verify category, EUR total, and policy compliance."
             ),
+            rule=PolicyRule.UNREADABLE_DOCUMENT,
         )
 
     currency = receipt.currency.strip().upper()
@@ -238,6 +245,7 @@ def evaluate_claim(
                 f"Document currency is {currency} ({doc_amount:.2f} {currency}), not EUR. "
                 "Check the official exchange rate to verify that the claimed EUR amount matches."
             ),
+            rule=PolicyRule.NON_EUR_CURRENCY,
         )
 
     if receipt.is_credit_note or doc_amount < Decimal("0.00"):
@@ -250,6 +258,7 @@ def evaluate_claim(
                 f"Document is a credit note for {doc_amount:.2f} EUR. "
                 "Check the original expense claim and reconcile this refund against reimbursement records."
             ),
+            rule=PolicyRule.RULE_10_CREDIT_NOTE,
         )
 
     if dup_info is not None and dup_info.is_duplicate:
@@ -264,6 +273,7 @@ def evaluate_claim(
                 f"Duplicate document detected with claim(s) {other_ids} ({reasons}). "
                 "Check both submissions to ensure this expense is reimbursed at most once."
             ),
+            rule=PolicyRule.RULE_9_DUPLICATE_DOCUMENT,
         )
 
     alcohol_items = [i.description for i in receipt.line_items if i.contains_alcohol]
@@ -277,6 +287,7 @@ def evaluate_claim(
                 f"Receipt includes alcohol ({_format_item_list(alcohol_items)}), "
                 "which is not reimbursed under company expense policy."
             ),
+            rule=PolicyRule.RULE_5_ALCOHOL,
         )
 
     personal_items = [i.description for i in receipt.line_items if i.is_personal]
@@ -290,6 +301,7 @@ def evaluate_claim(
                 f"Receipt contains personal items ({_format_item_list(personal_items)}), "
                 "which are not reimbursed under company expense policy."
             ),
+            rule=PolicyRule.RULE_6_PERSONAL_EXPENSE,
         )
 
     if claim_amount != doc_amount:
@@ -302,6 +314,7 @@ def evaluate_claim(
                 f"Claimed amount ({claim_amount:.2f} EUR) does not match the attached document "
                 f"total ({doc_amount:.2f} EUR)."
             ),
+            rule=PolicyRule.RULE_8_AMOUNT_MISMATCH,
         )
 
     if receipt.business_purpose_status == BusinessPurposeStatus.MISSING:
@@ -314,6 +327,7 @@ def evaluate_claim(
                 "Neither the claim description nor the attached document states a clear business "
                 "purpose, which is required for reimbursement."
             ),
+            rule=PolicyRule.RULE_7_MISSING_BUSINESS_PURPOSE,
         )
 
     if receipt.business_purpose_status == BusinessPurposeStatus.DOUBTFUL:
@@ -331,6 +345,7 @@ def evaluate_claim(
                 f"Business purpose is questionable: {detail}. "
                 "Check with the employee to confirm whether this was a legitimate business expense."
             ),
+            rule=PolicyRule.RULE_7_DOUBTFUL_BUSINESS_PURPOSE,
         )
 
     accom_items = [i for i in receipt.line_items if i.category == Category.ACCOMMODATION]
@@ -364,6 +379,7 @@ def evaluate_claim(
                 f"{category.value.capitalize()} expense totals {doc_amount:.2f} EUR, exceeding "
                 "the 200.00 EUR auto-approval threshold. Check budget and manager approval before paying."
             ),
+            rule=PolicyRule.RULE_4_OVER_200_MANUAL_REVIEW,
         )
 
     if category == Category.OTHER and doc_amount > EQUIPMENT_SOFTWARE_SERVICES_APPROVAL_LIMIT_EUR:
@@ -376,6 +392,7 @@ def evaluate_claim(
                 f"Expense in category other totals {doc_amount:.2f} EUR, exceeding 200.00 EUR. "
                 "Check category eligibility and manager approval before reimbursing."
             ),
+            rule=PolicyRule.OTHER_OVER_200_MANUAL_REVIEW,
         )
 
     transport_items = [i for i in receipt.line_items if i.category == Category.TRANSPORT]
@@ -387,4 +404,5 @@ def evaluate_claim(
         reasoning=_build_approval_reasoning(
             category, doc_amount, receipt, accom_items, meal_items, transport_items
         ),
+        rule=PolicyRule.POLICY_COMPLIANT_APPROVED,
     )
